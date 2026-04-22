@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Currency Converter | Real-Time Exchange Rates</title>
+    <meta name="description" content="Convert global currencies instantly with real-time exchange rates. A premium, fast, and secure currency converter.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animated Elements -->
+    <div class="bg-decoration">
+        <div class="floating-note note-1"></div>
+        <div class="floating-note note-2"></div>
+        <div class="floating-note note-3"></div>
+        <div class="floating-note note-4"></div>
+    </div>
+
+    <header class="navbar sticky">
+        <div class="container nav-content">
+            <div class="logo">
+                <i data-lucide="refresh-cw" class="logo-icon"></i>
+                <h1>Live Currency <span>Converter</span></h1>
+            </div>
+            
+            <nav class="desktop-nav">
+                <ul class="nav-links">
+                    <li><a href="#converter">Converter</a></li>
+                    <li><a href="#insights">Market Insights</a></li>
+                    <li><a href="#history">Recent</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                    <i data-lucide="moon" class="moon-icon"></i>
+                    <i data-lucide="sun" class="sun-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h2 class="hero-title animate-up">Convert Global Currencies <span>Instantly</span></h2>
+                <p class="hero-subtitle animate-up delay-1">Get fast, accurate, and real-time exchange rates for over 150+ currencies worldwide.</p>
+                <div class="hero-stats animate-up delay-2">
+                    <span class="stat-item"><i data-lucide="zap"></i> Fast & Secure</span>
+                    <span class="stat-item"><i data-lucide="shield-check"></i> Real-time Data</span>
+                    <span class="stat-item"><i data-lucide="globe"></i> 150+ Countries</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Converter Card Section -->
+        <section id="converter" class="converter-section">
+            <div class="container">
+                <div class="converter-card glass-card">
+                    <div class="card-header">
+                        <h3>Currency Converter</h3>
+                        <p>Rates are updated every hour</p>
+                    </div>
+
+                    <div class="converter-grid">
+                        <div class="input-group">
+                            <label for="amount">Amount</label>
+                            <div class="input-wrapper">
+                                <span class="currency-symbol" id="base-symbol">$</span>
+                                <input type="number" id="amount" value="1.00" placeholder="0.00" min="0">
+                            </div>
+                        </div>
+
+                        <div class="select-group">
+                            <label>From</label>
+                            <div class="custom-select" id="from-select">
+                                <div class="select-selected">
+                                    <img src="https://flagcdn.com/w40/us.png" alt="USD" class="flag-icon">
+                                    <span class="currency-code">USD</span>
+                                </div>
+                                <div class="select-items select-hide">
+                                    <div class="search-box">
+                                        <input type="text" placeholder="Search currency...">
+                                    </div>
+                                    <div class="options-list" id="from-options">
+                                        <!-- Options will be populated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swap-container">
+                            <button id="swap-btn" class="swap-btn" aria-label="Swap Currencies">
+                                <i data-lucide="repeat"></i>
+                            </button>
+                        </div>
+
+                        <div class="select-group">
+                            <label>To</label>
+                            <div class="custom-select" id="to-select">
+                                <div class="select-selected">
+                                    <img src="https://flagcdn.com/w40/eu.png" alt="EUR" class="flag-icon">
+                                    <span class="currency-code">EUR</span>
+                                </div>
+                                <div class="select-items select-hide">
+                                    <div class="search-box">
+                                        <input type="text" placeholder="Search currency...">
+                                    </div>
+                                    <div class="options-list" id="to-options">
+                                        <!-- Options will be populated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-area">
+                        <div class="conversion-result" id="conversion-result">
+                            <span class="from-val">1 USD =</span>
+                            <h2 class="to-val">0.92 EUR</h2>
+                        </div>
+                        <div class="rate-info" id="rate-info">
+                            Last updated: <span id="last-updated">Just now</span>
+                        </div>
+                    </div>
+
+                    <div class="card-actions">
+                        <button id="convert-btn" class="primary-btn">Convert Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Details Section -->
+        <section id="details" class="details-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Currency Details</h2>
+                    <p>In-depth information about your selected currencies</p>
+                </div>
+                <div class="details-grid">
+                    <!-- From Currency Info -->
+                    <div class="info-card glass-card animate-side">
+                        <div class="info-header">
+                            <div class="info-flag" id="from-info-flag">
+                                <img src="https://flagcdn.com/w80/us.png" alt="USD">
+                            </div>
+                            <div class="info-title">
+                                <h4 id="from-info-name">United States Dollar</h4>
+                                <span class="badge">Primary</span>
+                            </div>
+                        </div>
+                        <div class="info-body">
+                            <div class="info-row">
+                                <span>Symbol</span>
+                                <strong id="from-info-symbol">$</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Country</span>
+                                <strong id="from-info-country">United States</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Type</span>
+                                <strong>Fiat Currency</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- To Currency Info -->
+                    <div class="info-card glass-card animate-side delay-1">
+                        <div class="info-header">
+                            <div class="info-flag" id="to-info-flag">
+                                <img src="https://flagcdn.com/w80/eu.png" alt="EUR">
+                            </div>
+                            <div class="info-title">
+                                <h4 id="to-info-name">Euro</h4>
+                                <span class="badge">Secondary</span>
+                            </div>
+                        </div>
+                        <div class="info-body">
+                            <div class="info-row">
+                                <span>Symbol</span>
+                                <strong id="to-info-symbol">€</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Country</span>
+                                <strong id="to-info-country">European Union</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Current Rate</span>
+                                <strong id="to-info-rate">1 USD = 0.92 EUR</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section id="insights" class="insights-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Market Insights</h2>
+                    <p>Global currency trends and top traded pairs</p>
+                </div>
+                <div class="insights-grid">
+                    <div class="insight-card glass-card">
+                        <div class="insight-icon"><i data-lucide="trending-up"></i></div>
+                        <h3>Strongest Currencies</h3>
+                        <ul class="insight-list">
+                            <li><span>KWD (Kuwaiti Dinar)</span> <strong>High</strong></li>
+                            <li><span>BHD (Bahraini Dinar)</span> <strong>High</strong></li>
+                            <li><span>OMR (Omani Rial)</span> <strong>High</strong></li>
+                        </ul>
+                    </div>
+                    <div class="insight-card glass-card">
+                        <div class="insight-icon"><i data-lucide="activity"></i></div>
+                        <h3>Most Traded</h3>
+                        <ul class="insight-list">
+                            <li><span>EUR/USD</span> <strong>Top Vol</strong></li>
+                            <li><span>USD/JPY</span> <strong>High Vol</strong></li>
+                            <li><span>GBP/USD</span> <strong>Active</strong></li>
+                        </ul>
+                    </div>
+                    <div class="insight-card glass-card">
+                        <div class="insight-icon"><i data-lucide="help-circle"></i></div>
+                        <h3>Quick Facts</h3>
+                        <p>Did you know the USD is involved in nearly 90% of all foreign exchange trades?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="history-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Recent Conversions</h2>
+                    <p>Your latest currency conversion activity</p>
+                </div>
+                <div class="history-container glass-card">
+                    <div id="history-list" class="history-list">
+                        <!-- History items will be added here -->
+                        <div class="empty-history">No recent conversions found.</div>
+                    </div>
+                    <button id="clear-history" class="text-btn">Clear History</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i data-lucide="refresh-cw"></i>
+                    <span>Live Currency</span>
+                </div>
+                <p>&copy; 2026 Live Currency Converter. All rates provided by ExchangeRate-API.</p>
+                <div class="social-links">
+                    <a href="#"><i data-lucide="github"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loader"></div>
+        <p>Fetching real-time rates...</p>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-toast" class="error-toast hidden">
+        <i data-lucide="alert-circle"></i>
+        <span id="error-message">Something went wrong.</span>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
